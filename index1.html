@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín? 💘</title>
+
+<!-- Fuentes románticas -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6ea, #ffd1dc);
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+}
+
+/* corazones flotando */
+.heart {
+    position: absolute;
+    color: rgba(255, 105, 135, 0.6);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(1); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+}
+
+.container {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(255, 105, 135, 0.25);
+    text-align: center;
+    max-width: 420px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #e63946;
+    font-size: 2.4em;
+}
+
+#gifContainer img {
+    width: 230px;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 105, 135, 0.35);
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 12px 32px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#siBtn {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    box-shadow: 0 8px 18px rgba(255, 77, 109, 0.45);
+}
+
+#siBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #adb5bd;
+    color: white;
+}
+
+#noBtn:hover {
+    background: #6c757d;
+}
+
+#messageContainer {
+    font-family: 'Pacifico', cursive;
+    font-size: 34px;
+    color: #ff006e;
+    margin-top: 15px;
+    animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- corazones flotando -->
+<script>
+for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 6 + "s";
+    heart.style.fontSize = 15 + Math.random() * 25 + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+
+    <!-- GIF INICIAL -->
+    <div id="gifContainer">
+        <img src="https://i.imgur.com/WdRduz5.gif" alt="Ositos enamorados">
+    </div>
+
+    <!-- GIF FELIZ -->
+    <div id="happyGifContainer" style="display:none;">
+        <img src="https://i.imgur.com/WdRduz5.gif" alt="Ositos felices">
+    </div>
+
+    <!-- GIF TRISTE -->
+    <div id="sadGifContainer" style="display:none;">
+        <img src="https://i.imgur.com/WdRduz5.gif" alt="Ositos tristes">
+    </div>
+
+    <h1 id="question">¿Quieres ser mi San Valentín? 💘</h1>
+    <div id="messageContainer" style="display:none;"></div>
+
+    <button id="siBtn">Sí 💕</button>
+    <button id="noBtn">No 💔</button>
+
+</div>
+
+<script>
+let noState = 0;
+
+document.getElementById("siBtn").onclick = () => {
+    document.getElementById("gifContainer").style.display = "none";
+    document.getElementById("sadGifContainer").style.display = "none";
+    document.getElementById("happyGifContainer").style.display = "block";
+
+    document.getElementById("question").style.display = "none";
+    document.getElementById("siBtn").style.display = "none";
+    document.getElementById("noBtn").style.display = "none";
+
+    document.getElementById("messageContainer").style.display = "block";
+    document.getElementById("messageContainer").innerHTML = "¡Sabía que dirías que sí! 💖";
+};
+
+document.getElementById("noBtn").onclick = () => {
+    const frases = [
+        "¿Segura? 🥺",
+        "Piénsalo bien 💔",
+        "Me pondré triste 😢",
+        "Muy muy triste 😭",
+        "Anda di que sí 💕"
+    ];
+
+    document.getElementById("gifContainer").style.display = "none";
+    document.getElementById("happyGifContainer").style.display = "none";
+    document.getElementById("sadGifContainer").style.display = "block";
+
+    document.getElementById("noBtn").innerHTML = frases[noState % frases.length];
+    document.getElementById("siBtn").style.fontSize = 22 + noState * 6 + "px";
+
+    noState++;
+};
+</script>
+
+</body>
+</html>
